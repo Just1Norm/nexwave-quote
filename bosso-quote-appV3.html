@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>NexWave Lighting — Bosso Quote</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0e0e;
+    --surface: #111818;
+    --surface2: #172020;
+    --border: #1e2e2e;
+    --accent: #3dcfcf;
+    --accent2: #29a8a8;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --text: #eef5f5;
+    --muted: #5a7878;
+    --label: #8aabab;
+    --radius: 14px;
+    --font-head: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .app-header {
+    background: #0a0e0e;
+    border-bottom: 2px solid var(--accent);
+    padding: 14px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-logo-block { display: flex; flex-direction: column; align-items: flex-start; }
+  .nexwave-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    line-height: 1;
+  }
+  .logo-nex {
+    font-family: var(--font-head);
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: #1a1a1a;
+    -webkit-text-stroke: 1.5px var(--text);
+    text-stroke: 1.5px var(--text);
+    color: var(--text);
+  }
+  .logo-wave {
+    font-family: var(--font-head);
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+  .logo-lighting {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-top: 1px;
+    padding-left: 2px;
+    border-top: 1px solid var(--muted);
+  }
+  .logo-bosso {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 3px;
+    padding-left: 2px;
+  }
+  .app-subtitle { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 1px; }
+
+  /* PROGRESS */
+  .progress-bar {
+    display: flex;
+    gap: 6px;
+    padding: 14px 20px 0;
+  }
+  .progress-step {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .progress-step.active { background: var(--accent); }
+  .progress-step.done { background: var(--green); }
+
+  /* STEP LABELS */
+  .step-label {
+    padding: 6px 20px 0;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 20px 20px 0;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* FORM FIELDS */
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--label);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .field input, .field select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent); }
+  .field select { cursor: pointer; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* DIFFICULTY PILLS */
+  .pill-group { display: flex; gap: 8px; }
+  .pill {
+    flex: 1;
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pill.selected-easy { border-color: var(--green); color: var(--green); background: rgba(46,204,113,0.1); }
+  .pill.selected-normal { border-color: #3498db; color: #3498db; background: rgba(52,152,219,0.1); }
+  .pill.selected-hard { border-color: var(--red); color: var(--red); background: rgba(231,76,60,0.1); }
+
+  /* SEGMENTS */
+  .segment-card {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .segment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .segment-num {
+    font-family: var(--font-head);
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .remove-btn {
+    background: rgba(231,76,60,0.15);
+    border: 1px solid rgba(231,76,60,0.3);
+    color: var(--red);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .add-segment-btn {
+    width: 100%;
+    padding: 13px;
+    background: rgba(61,207,207,0.06);
+    border: 2px dashed rgba(61,207,207,0.35);
+    border-radius: var(--radius);
+    color: var(--accent);
+    font-family: var(--font-head);
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 20px;
+  }
+  .add-segment-btn:hover { background: rgba(61,207,207,0.12); }
+
+  /* AREA SELECTOR */
+  .area-select {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 11px 14px;
+    outline: none;
+    -webkit-appearance: none;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .area-select:focus { border-color: var(--accent); }
+
+  /* TOGGLE SWITCH */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .toggle-label { font-size: 13px; color: var(--label); }
+  .toggle {
+    width: 44px; height: 24px;
+    background: var(--border);
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle.on { background: var(--accent); }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    background: white;
+    border-radius: 50%;
+    top: 3px; left: 3px;
+    transition: left 0.2s;
+  }
+  .toggle.on::after { left: 23px; }
+
+  /* MARGIN MODE */
+  .mode-tabs { display: flex; gap: 0; margin-bottom: 14px; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border); }
+  .mode-tab {
+    flex: 1;
+    padding: 10px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .mode-tab.active { background: var(--accent); color: #111; }
+
+  /* NAVIGATION */
+  .nav-row {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg) 80%, transparent);
+  }
+  .btn-back {
+    flex: 1;
+    padding: 15px;
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--label);
+    font-family: var(--font-head);
+    font-size: 18px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .btn-next {
+    flex: 2;
+    padding: 15px;
+    border-radius: var(--radius);
+    border: none;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #071212;
+    font-family: var(--font-head);
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(61,207,207,0.25);
+  }
+
+  /* QUOTE SUMMARY */
+  .quote-summary { padding: 0 20px 20px; }
+  .quote-hero {
+    background: linear-gradient(135deg, #0f1e1e 0%, #0a1414 100%);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-hero::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(61,207,207,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .quote-customer { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .quote-name { font-size: 22px; font-weight: 600; color: var(--text); margin: 4px 0 14px; }
+  .quote-price-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .quote-price { font-family: var(--font-head); font-size: 56px; color: var(--accent); letter-spacing: 2px; line-height: 1; }
+  .quote-price-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .info-card {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-card-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 4px; }
+  .info-card-value { font-size: 18px; font-weight: 600; color: var(--text); }
+  .info-card-value.accent { color: var(--accent); }
+  .info-card-value.green { color: var(--green); }
+
+  .parts-section {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .parts-header {
+    padding: 12px 16px;
+    background: rgba(61,207,207,0.06);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-head);
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--accent);
+  }
+  .parts-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .parts-row:last-child { border-bottom: none; }
+  .parts-name { font-size: 14px; color: var(--text); }
+  .parts-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(61,207,207,0.1);
+    padding: 3px 10px;
+    border-radius: 6px;
+    min-width: 40px;
+    text-align: center;
+  }
+
+  .cost-section {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-row.total {
+    background: rgba(46,204,113,0.06);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .cost-label { color: var(--label); }
+  .cost-value { color: var(--text); font-weight: 500; }
+  .cost-value.green { color: var(--green); }
+
+  .area-breakdown {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .hcp-section {
+    background: linear-gradient(135deg, rgba(61,207,207,0.06) 0%, rgba(61,207,207,0.03) 100%);
+    border: 1.5px solid rgba(61,207,207,0.25);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .hcp-title { font-family: var(--font-head); font-size: 15px; color: var(--accent); letter-spacing: 1px; margin-bottom: 10px; }
+  .hcp-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .hcp-label { color: var(--muted); }
+  .hcp-value { color: var(--text); font-weight: 500; }
+
+  .reset-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-head);
+    font-size: 17px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-bottom: 30px;
+  }
+
+  #printContainer { display: none; }
+
+  /* PAGE VISIBILITY */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  @media print {
+    body { background: white !important; }
+    .app-header, .progress-bar, .step-label, .page, #printContainer + * { display: none !important; }
+    #printContainer {
+      display: block !important;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #111;
+      padding: 0;
+      max-width: 100%;
+    }
+    @page { margin: 14mm; size: letter; }
+  }
+
+  /* INLINE INFO */
+  .inline-info {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: -8px;
+    margin-bottom: 12px;
+    padding-left: 4px;
+  }
+
+  /* COMMISSION ROW */
+  .commission-inline { display: flex; gap: 8px; align-items: flex-end; }
+  .commission-inline .field { flex: 1; margin-bottom: 0; }
+
+  /* JUMP LOGGER */
+  .jump-logger {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .jump-logger-header {
+    padding: 12px 16px;
+    background: rgba(61,207,207,0.06);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .jump-logger-title {
+    font-family: var(--font-head);
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--accent);
+  }
+  .jump-tally {
+    display: flex;
+    gap: 8px;
+  }
+  .jump-tally-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(61,207,207,0.12);
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+  .jump-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .jump-input-row input {
+    flex: 1;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    padding: 10px 12px;
+    outline: none;
+  }
+  .jump-input-row input:focus { border-color: var(--accent); }
+  .jump-add-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 8px;
+    color: #071212;
+    font-family: var(--font-head);
+    font-size: 16px;
+    padding: 10px 18px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .jump-list { max-height: 200px; overflow-y: auto; }
+  .jump-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .jump-item:last-child { border-bottom: none; }
+  .jump-item-left { display: flex; align-items: center; gap: 10px; }
+  .jump-wire-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .badge-2ft { background: rgba(46,204,113,0.15); color: var(--green); }
+  .badge-5ft { background: rgba(52,152,219,0.15); color: #3498db; }
+  .badge-10ft { background: rgba(231,76,60,0.15); color: var(--red); }
+  .jump-dist { color: var(--muted); font-size: 13px; }
+  .jump-remove {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 2px 6px;
+  }
+  .jump-empty {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .homerun-note {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 8px 14px 10px;
+    border-top: 1px solid var(--border);
+    background: rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-logo-block">
+    <div class="nexwave-logo">
+      <span class="logo-nex">NEX</span><span class="logo-wave">WAVE</span>
+    </div>
+    <div class="logo-lighting">Lighting</div>
+    <div class="logo-bosso">Bosso Quote Tool</div>
+  </div>
+  <div id="quoteNumDisplay" style="font-family:var(--font-head);font-size:22px;color:var(--muted);letter-spacing:1px;"></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar">
+  <div class="progress-step active" id="ps1"></div>
+  <div class="progress-step" id="ps2"></div>
+  <div class="progress-step" id="ps3"></div>
+  <div class="progress-step" id="ps4"></div>
+</div>
+<div class="step-label" id="stepLabel">Step 1 of 4 — Customer Info</div>
+
+<!-- ===== PAGE 1: CUSTOMER INFO ===== -->
+<div class="page active" id="page1">
+  <div class="section">
+    <div class="section-title"><span class="dot"></span>Customer Info</div>
+    <div class="field">
+      <label>Customer Name</label>
+      <input type="text" id="customerName" placeholder="Full name"/>
+    </div>
+    <div class="field">
+      <label>Address</label>
+      <input type="text" id="customerAddress" placeholder="Street address"/>
+    </div>
+    <div class="field">
+      <label>City / Zip</label>
+      <input type="text" id="customerCityZip" placeholder="City / Zip code"/>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Salesman</label>
+        <input type="text" id="salesMan" placeholder="Name"/>
+      </div>
+      <div class="field">
+        <label>HCP Quote #</label>
+        <input type="number" id="hcpQuoteNum" placeholder="e.g. 2009"/>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-next" style="flex:1" onclick="goTo(2)">NEXT →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: JOB SEGMENTS ===== -->
+<div class="page" id="page2">
+  <div class="section">
+    <div class="section-title"><span class="dot"></span>Roofline Segments</div>
+    <div id="segmentsList"></div>
+    <button class="add-segment-btn" onclick="addSegment()">+ ADD SEGMENT</button>
+  </div>
+
+  <!-- JUMP LOGGER -->
+  <div class="section">
+    <div class="section-title" style="font-size:18px;margin-bottom:10px;"><span class="dot"></span>Jumps &amp; Homerun</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Log each gap between roofline sections. Enter the distance and the app picks the right wire (2ft / 5ft / 10ft).</p>
+
+    <!-- HOMERUN -->
+    <div style="display:flex;align-items:center;gap:10px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+      <div style="flex:1;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:4px;">Homerun Distance</div>
+        <input type="number" id="homerunFt" value="30" min="0" inputmode="decimal"
+          style="width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:16px;padding:8px 12px;outline:none;"/>
+      </div>
+      <div style="font-size:11px;color:var(--muted);padding-top:16px;">ft from controller<br>to first LED</div>
+    </div>
+    <div class="jump-logger">
+      <div class="jump-logger-header">
+        <span class="jump-logger-title">JUMP LOG</span>
+        <div class="jump-tally" id="jumpTally">
+          <span class="jump-tally-chip" id="tally2">2ft: 0</span>
+          <span class="jump-tally-chip" id="tally5">5ft: 0</span>
+          <span class="jump-tally-chip" id="tally10">10ft: 0</span>
+        </div>
+      </div>
+      <div class="jump-input-row">
+        <input type="number" id="jumpDistInput" placeholder="Gap distance (ft)" min="0" step="0.5" inputmode="decimal"/>
+        <button class="jump-add-btn" onclick="addJump()">+ ADD</button>
+      </div>
+      <div class="jump-list" id="jumpList">
+        <div class="jump-empty" id="jumpEmpty">No jumps added yet</div>
+      </div>
+      <div class="homerun-note">💡 14/2 power injection wire is auto-calculated from footage (1 injection per 50 LEDs after the first)</div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-bottom:0;">
+    <div class="section-title" style="font-size:16px;margin-bottom:10px;"><span class="dot"></span>Job Settings</div>
+    <div class="field-row">
+      <div class="field">
+        <label>Crew Size</label>
+        <select id="crewSize">
+          <option value="1">1 Person</option>
+          <option value="2" selected>2 People</option>
+          <option value="3">3 People</option>
+          <option value="4">4 People</option>
+          <option value="5">5 People</option>
+          <option value="6">6 People</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Work Hrs/Day</label>
+        <input type="number" id="workHoursDay" value="10" min="4" max="14"/>
+      </div>
+    </div>
+    <div class="field">
+      <label>Difficulty</label>
+      <div class="pill-group">
+        <div class="pill selected-normal" id="pill-Easy" onclick="setDifficulty('Easy')">Easy</div>
+        <div class="pill selected-normal" id="pill-Normal" onclick="setDifficulty('Normal')">Normal</div>
+        <div class="pill selected-normal" id="pill-Hard" onclick="setDifficulty('Hard')">Hard</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Track Style</label>
+      <select id="trackStyle">
+        <option value="U Track">U Track</option>
+        <option value="Flap Track">Flap Track</option>
+        <option value="Back Track">Back Track</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Track Color</label>
+      <select id="trackColor">
+        <option>Black</option>
+        <option>White</option>
+        <option>Linen</option>
+        <option>Cameo</option>
+        <option>Victorian Grey</option>
+        <option>Musket Brown</option>
+        <option>Dark Bronze</option>
+        <option>Charcoal Grey</option>
+        <option>Wicker</option>
+        <option>Pebblestone Clay</option>
+        <option>Terra Bronze</option>
+        <option>Desert Sand</option>
+        <option>Classic Cream</option>
+        <option>Harbor Grey</option>
+        <option>Almond</option>
+        <option>Royal Brown</option>
+        <option>Sandstone</option>
+        <option>Russet Red</option>
+        <option>Evergreen</option>
+        <option>Montana Suede</option>
+      </select>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-back" onclick="goTo(1)">← BACK</button>
+    <button class="btn-next" onclick="goTo(3)">NEXT →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: PRICING SETTINGS ===== -->
+<div class="page" id="page3">
+  <div class="section">
+    <div class="section-title"><span class="dot"></span>Pricing &amp; Margin</div>
+
+    <div class="field">
+      <label>Margin Mode</label>
+      <div class="mode-tabs">
+        <div class="mode-tab active" id="marginTab-Preset" onclick="setMarginMode('Preset')">Preset</div>
+        <div class="mode-tab" id="marginTab-Custom" onclick="setMarginMode('Custom')">Custom</div>
+      </div>
+    </div>
+    <div class="field" id="marginPresetField">
+      <label>Margin Preset</label>
+      <select id="marginPreset">
+        <option value="0.30">30%</option>
+        <option value="0.35" selected>35%</option>
+        <option value="0.40">40%</option>
+        <option value="0.45">45%</option>
+        <option value="0.50">50%</option>
+      </select>
+    </div>
+    <div class="field" id="marginCustomField" style="display:none;">
+      <label>Custom Margin %</label>
+      <input type="number" id="marginCustom" value="35" min="0" max="80" step="1"/>
+    </div>
+
+    <div class="field">
+      <label>Misc Buffer Mode</label>
+      <div class="mode-tabs">
+        <div class="mode-tab active" id="bufferTab-Percent" onclick="setBufferMode('Percent')">Percent</div>
+        <div class="mode-tab" id="bufferTab-Flat" onclick="setBufferMode('Flat')">Flat $</div>
+      </div>
+    </div>
+    <div class="field" id="bufferPctField">
+      <label>Misc Buffer %</label>
+      <select id="miscBufferPct">
+        <option value="0.05">5%</option>
+        <option value="0.10" selected>10%</option>
+        <option value="0.15">15%</option>
+        <option value="0.20">20%</option>
+      </select>
+    </div>
+    <div class="field" id="bufferFlatField" style="display:none;">
+      <label>Misc Buffer $ Amount</label>
+      <input type="number" id="miscBufferFlat" value="0" min="0"/>
+    </div>
+
+    <div class="field">
+      <label>Discount Mode</label>
+      <div class="mode-tabs">
+        <div class="mode-tab active" id="discountTab-None" onclick="setDiscountMode('None')">None</div>
+        <div class="mode-tab" id="discountTab-Percent" onclick="setDiscountMode('Percent')">Percent</div>
+        <div class="mode-tab" id="discountTab-Flat" onclick="setDiscountMode('Flat')">Flat $</div>
+      </div>
+    </div>
+    <div class="field" id="discountPctField" style="display:none;">
+      <label>Discount %</label>
+      <input type="number" id="discountPct" value="0" min="0" max="50"/>
+    </div>
+    <div class="field" id="discountFlatField" style="display:none;">
+      <label>Discount $ Amount</label>
+      <input type="number" id="discountFlat" value="0" min="0"/>
+    </div>
+
+    <div class="field">
+      <label>Commission Mode</label>
+      <div class="mode-tabs">
+        <div class="mode-tab active" id="commTab-Percent" onclick="setCommMode('Percent')">Percent</div>
+        <div class="mode-tab" id="commTab-Flat" onclick="setCommMode('Flat')">Flat $</div>
+      </div>
+    </div>
+    <div class="field" id="commPctField">
+      <label>Commission %</label>
+      <select id="commPct">
+        <option value="0.03">3%</option>
+        <option value="0.05" selected>5%</option>
+        <option value="0.07">7%</option>
+        <option value="0.10">10%</option>
+      </select>
+    </div>
+    <div class="field" id="commFlatField" style="display:none;">
+      <label>Commission $ Amount</label>
+      <input type="number" id="commFlat" value="0" min="0"/>
+    </div>
+
+  </div>
+  <div class="nav-row">
+    <button class="btn-back" onclick="goTo(2)">← BACK</button>
+    <button class="btn-next" onclick="calculate(); goTo(4)">CALCULATE →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: QUOTE OUTPUT ===== -->
+<div class="page" id="page4">
+  <div class="quote-summary" id="quoteSummary"></div>
+  <div style="padding:0 20px;">
+    <button class="btn-next" style="width:100%;margin-bottom:10px;flex:1;" onclick="printQuote()">🖨 PRINT SUMMARY</button>
+    <button class="btn-back" onclick="goTo(3)" style="width:100%;margin-bottom:10px;">← EDIT QUOTE</button>
+    <button class="reset-btn" onclick="resetAll()">START NEW QUOTE</button>
+  </div>
+</div>
+
+<!-- PRINT CONTAINER (hidden on screen, shown when printing) -->
+<div id="printContainer"></div>
+
+<script>
+// ======== SETTINGS (from your SETTINGS tab) ========
+const S = {
+  Sell_Price_Per_Foot: 26.00,
+  Waste_Pct: 0.10,
+  LEDs_Per_Foot: 1.5,
+  LEDs_Per_Injection_Group: 50,
+  Capacity_Feet_Per_Box: 200,
+  T_Cost: 3.11,
+  Jump2_Cost: 1.02,
+  Jump5_Cost: 1.84,
+  Jump10_Cost: 3.10,
+  Wire14_2_Box_Cost: 175,
+  Wire14_2_Box_Ft: 500,
+  Wire14_2_Cost_Per_Ft: 0.35,
+  Inject_Slack_Ft: 1.5,
+  Brain_Controller_Cost: 152.00,
+  PowerOnly_Box_Cost: 112.00,
+  Bag50LED_Cost: 86.00,
+  Misc_Buffer_Pct: 0.10,
+  Misc_Buffer_Flat: 0,
+  Labor_Cost_Per_Hour: 40.00,
+  Feet_Per_Hour_Crew: 25,
+  Min_Labor_Hours: 0,
+  Minutes_Per_Jump: 8,
+  Work_Hours_Per_Day: 10,
+  Schedule_Buffer_Pct: 0.10,
+  Easy_Speed_Mult: 1.10,
+  Normal_Speed_Mult: 1.00,
+  Hard_Speed_Mult: 0.85,
+  Target_Margin_Final: 0.35,
+  Track_Piece_Length_ft: 6.5,
+  LEDs_Per_Track_Piece: 10,
+  Track_Piece_Cost: 8.00,
+  Track_Overage_Pct: 0.10,
+  Shipping_Cost: 250,
+  Shipping_Sale: 365,
+  Controller_Sale: 325,
+  Power_Supply_Sale: 220,
+  Controller_Qty: 1,
+  Sales_Tax_Rate: 0.0825,
+  // Crew efficiency lookup
+  Crew_Eff: { 1: 0.65, 2: 1.00, 3: 1.30, 4: 1.55, 5: 1.70, 6: 1.85 },
+  // Difficulty mult
+  Diff_Mult: { Easy: 1.10, Normal: 1.00, Hard: 0.85 },
+  // Difficulty price mult
+  Price_Diff_Mult: { Easy: 0.95, Normal: 1.00, Hard: 1.15 },
+};
+
+// ======== STATE ========
+let state = {
+  customerName: '', customerAddress: '', customerCityZip: '',
+  salesMan: '', hcpQuoteNum: '',
+  segments: [],
+  crewSize: 2, workHoursDay: 10, difficulty: 'Normal',
+  trackStyle: 'Back Track', trackColor: 'Royal Brown',
+  marginMode: 'Preset', marginPreset: 0.35, marginCustom: 35,
+  bufferMode: 'Percent', miscBufferPct: 0.10, miscBufferFlat: 0,
+  discountMode: 'None', discountPct: 0, discountFlat: 0,
+  commMode: 'Percent', commPct: 0.05, commFlat: 0,
+};
+
+let segmentCount = 0;
+let jumpLog = []; // [{dist, wire}]
+let jumpIdCounter = 0;
+const AREAS = ['Front','Back','Left','Right','Patio','Porch','Garage','Gazebo','Other'];
+
+// ======== INIT ========
+window.onload = () => {
+  setDifficulty('Normal');
+  addSegment();
+};
+
+// ======== NAVIGATION ========
+function goTo(n) {
+  document.querySelectorAll('.page').forEach((p,i) => p.classList.toggle('active', i+1===n));
+  const labels = ['Customer Info','Job Segments','Pricing & Margin','Quote Summary'];
+  document.getElementById('stepLabel').textContent = `Step ${n} of 4 — ${labels[n-1]}`;
+  for(let i=1;i<=4;i++){
+    const el = document.getElementById('ps'+i);
+    if(i<n) { el.className='progress-step done'; }
+    else if(i===n) { el.className='progress-step active'; }
+    else { el.className='progress-step'; }
+  }
+  window.scrollTo(0,0);
+  if(n===4) renderQuote();
+}
+
+// ======== SEGMENTS ========
+function addSegment() {
+  segmentCount++;
+  const id = segmentCount;
+  const div = document.createElement('div');
+  div.className = 'segment-card';
+  div.id = 'seg-'+id;
+  div.innerHTML = `
+    <div class="segment-header">
+      <span class="segment-num">RUN #${id}</span>
+      ${id>1?`<button class="remove-btn" onclick="removeSegment(${id})">✕ Remove</button>`:''}
+    </div>
+    <div class="field">
+      <label>Area</label>
+      <select class="area-select" id="seg-area-${id}">
+        ${AREAS.map(a=>`<option>${a}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field">
+      <label>Measured Feet</label>
+      <input type="number" id="seg-feet-${id}" placeholder="0" min="0" inputmode="decimal"/>
+    </div>
+  `;
+  document.getElementById('segmentsList').appendChild(div);
+}
+
+function removeSegment(id) {
+  document.getElementById('seg-'+id).remove();
+}
+
+function getSegments() {
+  const segs = [];
+  for(let i=1;i<=segmentCount;i++){
+    const el = document.getElementById('seg-'+i);
+    if(!el) continue;
+    const feet = parseFloat(document.getElementById('seg-feet-'+i).value)||0;
+    const area = document.getElementById('seg-area-'+i).value;
+    if(feet>0) segs.push({area, feet});
+  }
+  return segs;
+}
+
+// ======== JUMP LOGGER ========
+// Breaks a jump distance into combination of 10ft, 5ft, 2ft wires
+// Uses largest wire first, fills remainder with next size down
+// e.g. 7ft → 1x5ft + 1x2ft | 15ft → 3x5ft | 30ft → 3x10ft
+function wiresForDist(dist) {
+  let remaining = dist;
+  const w10 = Math.floor(remaining / 10);
+  remaining = remaining % 10;
+  const w5 = Math.floor(remaining / 5);
+  remaining = remaining % 5;
+  const w2 = remaining > 0 ? Math.ceil(remaining / 2) : 0;
+  return { w10, w5, w2 };
+}
+
+function wireLabel(dist) {
+  const w = wiresForDist(dist);
+  const parts = [];
+  if(w.w10) parts.push(`${w.w10}×10ft`);
+  if(w.w5)  parts.push(`${w.w5}×5ft`);
+  if(w.w2)  parts.push(`${w.w2}×2ft`);
+  return parts.join(' + ') || '—';
+}
+
+function addJump() {
+  const input = document.getElementById('jumpDistInput');
+  const dist = parseFloat(input.value);
+  if(!dist || dist <= 0) { input.focus(); return; }
+  const wires = wiresForDist(dist);
+  jumpIdCounter++;
+  jumpLog.push({ id: jumpIdCounter, dist, wires });
+  input.value = '';
+  input.focus();
+  renderJumpLog();
+}
+
+// Allow Enter key to add jump
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('jumpDistInput');
+  if(inp) inp.addEventListener('keydown', e => { if(e.key==='Enter') addJump(); });
+});
+
+function removeJump(id) {
+  jumpLog = jumpLog.filter(j => j.id !== id);
+  renderJumpLog();
+}
+
+function renderJumpLog() {
+  const list = document.getElementById('jumpList');
+  const counts = getJumpCounts();
+
+  document.getElementById('tally2').textContent  = `2ft: ${counts.j2}`;
+  document.getElementById('tally5').textContent  = `5ft: ${counts.j5}`;
+  document.getElementById('tally10').textContent = `10ft: ${counts.j10}`;
+
+  if(jumpLog.length === 0) {
+    list.innerHTML = '<div class="jump-empty">No jumps added yet</div>';
+    return;
+  }
+
+  list.innerHTML = jumpLog.map(j => {
+    const w = j.wires;
+    const badges = [];
+    if(w.w10) badges.push(`<span class="jump-wire-badge badge-10ft">${w.w10}×10ft</span>`);
+    if(w.w5)  badges.push(`<span class="jump-wire-badge badge-5ft">${w.w5}×5ft</span>`);
+    if(w.w2)  badges.push(`<span class="jump-wire-badge badge-2ft">${w.w2}×2ft</span>`);
+    return `
+      <div class="jump-item">
+        <div class="jump-item-left" style="flex-wrap:wrap;gap:4px;">
+          <span class="jump-dist" style="margin-right:4px;">${j.dist}ft gap →</span>
+          ${badges.join('')}
+        </div>
+        <button class="jump-remove" onclick="removeJump(${j.id})">✕</button>
+      </div>`;
+  }).join('');
+}
+
+function getJumpCounts() {
+  // Sum up all wire counts across all logged jumps
+  let j2=0, j5=0, j10=0;
+  jumpLog.forEach(j => {
+    j2  += j.wires.w2;
+    j5  += j.wires.w5;
+    j10 += j.wires.w10;
+  });
+  return { j2, j5, j10, total: jumpLog.length };
+}
+
+// ======== DIFFICULTY ========
+function setDifficulty(d) {
+  state.difficulty = d;
+  ['Easy','Normal','Hard'].forEach(x => {
+    const el = document.getElementById('pill-'+x);
+    el.className = 'pill';
+    if(x===d) el.className = 'pill selected-'+x.toLowerCase();
+  });
+}
+
+// ======== MARGIN MODE ========
+function setMarginMode(m) {
+  state.marginMode = m;
+  ['Preset','Custom'].forEach(x=>{
+    document.getElementById('marginTab-'+x).className='mode-tab'+(x===m?' active':'');
+  });
+  document.getElementById('marginPresetField').style.display = m==='Preset'?'':'none';
+  document.getElementById('marginCustomField').style.display = m==='Custom'?'':'none';
+}
+
+// ======== BUFFER MODE ========
+function setBufferMode(m) {
+  state.bufferMode = m;
+  ['Percent','Flat'].forEach(x=>{
+    document.getElementById('bufferTab-'+x).className='mode-tab'+(x===m?' active':'');
+  });
+  document.getElementById('bufferPctField').style.display = m==='Percent'?'':'none';
+  document.getElementById('bufferFlatField').style.display = m==='Flat'?'':'none';
+}
+
+// ======== DISCOUNT MODE ========
+function setDiscountMode(m) {
+  state.discountMode = m;
+  ['None','Percent','Flat'].forEach(x=>{
+    document.getElementById('discountTab-'+x).className='mode-tab'+(x===m?' active':'');
+  });
+  document.getElementById('discountPctField').style.display = m==='Percent'?'':'none';
+  document.getElementById('discountFlatField').style.display = m==='Flat'?'':'none';
+}
+
+// ======== COMMISSION MODE ========
+function setCommMode(m) {
+  state.commMode = m;
+  ['Percent','Flat'].forEach(x=>{
+    document.getElementById('commTab-'+x).className='mode-tab'+(x===m?' active':'');
+  });
+  document.getElementById('commPctField').style.display = m==='Percent'?'':'none';
+  document.getElementById('commFlatField').style.display = m==='Flat'?'':'none';
+}
+
+// ======== MAIN CALCULATION ========
+let R = {}; // results
+
+function calculate() {
+  const segs = getSegments();
+  const crewSize = parseInt(document.getElementById('crewSize').value);
+  const workHoursDay = parseFloat(document.getElementById('workHoursDay').value)||10;
+  const difficulty = state.difficulty;
+  const marginMode = state.marginMode;
+  const targetMargin = marginMode==='Preset'
+    ? parseFloat(document.getElementById('marginPreset').value)
+    : (parseFloat(document.getElementById('marginCustom').value)||35)/100;
+  const bufferMode = state.bufferMode;
+  const miscBufferPct = parseFloat(document.getElementById('miscBufferPct').value)||0.10;
+  const miscBufferFlat = parseFloat(document.getElementById('miscBufferFlat').value)||0;
+  const discountMode = state.discountMode;
+  const discountPct = (parseFloat(document.getElementById('discountPct').value)||0)/100;
+  const discountFlat = parseFloat(document.getElementById('discountFlat').value)||0;
+  const commMode = state.commMode;
+  const commPct = parseFloat(document.getElementById('commPct').value)||0.05;
+  const commFlat = parseFloat(document.getElementById('commFlat').value)||0;
+  const homerunFt = parseFloat(document.getElementById('homerunFt').value)||0;
+
+  // ── FOOTAGE ──────────────────────────────────────────────
+  const measuredFeet = segs.reduce((s,x)=>s+x.feet, 0);
+  const billableFeet = measuredFeet * (1 + S.Waste_Pct); // +10% waste
+
+  // ── LEDS ─────────────────────────────────────────────────
+  // Sheet uses MEASURED feet only for LED/bag count
+  // 230ft × 1.5 LEDs/ft = 345 LEDs → ceil(345/50) = 7 bags ✓
+  const totalLEDs = measuredFeet * S.LEDs_Per_Foot;
+  const bags50LED = Math.ceil(totalLEDs / S.LEDs_Per_Injection_Group);
+
+  // ── TRACK PIECES ─────────────────────────────────────────
+  // Sheet uses FLOOR not CEIL: floor(billableFeet / 6.5)
+  // 230ft → 253 billable → floor(253/6.5) = floor(38.92) = 38 ✓
+  const trackPieces = Math.floor(billableFeet / S.Track_Piece_Length_ft);
+  const trackCost = trackPieces * S.Track_Piece_Cost;
+
+  // ── CONTROLLERS & POWER BOXES ────────────────────────────
+  // 1 brain controller always — covers first 200ft
+  // Every additional 200ft needs 1 power-only box
+  // 173ft → 0 boxes | 230ft → 1 box | 465ft → 2 boxes
+  const brainControllers = 1;
+  const powerOnlyBoxes = Math.max(0, Math.ceil(measuredFeet / S.Capacity_Feet_Per_Box) - 1);
+  const blocksNeeded = brainControllers + powerOnlyBoxes;
+
+  // ── JUMPS ────────────────────────────────────────────────
+  const jc = getJumpCounts();
+  const jump2 = jc.j2, jump5 = jc.j5, jump10 = jc.j10;
+  const totalJumps = jc.total;
+  const jumpCost = jump2*S.Jump2_Cost + jump5*S.Jump5_Cost + jump10*S.Jump10_Cost;
+
+  // ── T CONNECTORS ─────────────────────────────────────────
+  // Power injection needed every 50 LEDs (every 33.33ft) AFTER the first group
+  // Formula: floor(measuredFeet / 33.33)
+  // 230ft → floor(230 / 33.33) = 6 T connectors ✓
+  const ftPerInjection = S.LEDs_Per_Injection_Group / S.LEDs_Per_Foot; // 50/1.5 = 33.33ft
+  const tConnectors = Math.floor(measuredFeet / ftPerInjection);
+  const tCostTotal = tConnectors * S.T_Cost;
+
+  // ── 14/2 WIRE ────────────────────────────────────────────
+  // Cost uses injection-only formula: tConnectors × (ftPerInjection + slack)
+  // Total display includes homerun for reference
+  const wire14_2InjectionFt = tConnectors * (ftPerInjection + S.Inject_Slack_Ft);
+  const wire14_2TotalFt = Math.round(homerunFt + wire14_2InjectionFt);
+  const wire14_2Cost = wire14_2InjectionFt * S.Wire14_2_Cost_Per_Ft;
+
+  // ── LIGHT COST ───────────────────────────────────────────
+  const lightCost = bags50LED * S.Bag50LED_Cost;
+
+  // ── CONTROLLER COSTS (HCP fixed line items, NOT in material cost) ──
+  const controllerCost = brainControllers * S.Brain_Controller_Cost;
+  const powerOnlyCost = powerOnlyBoxes * S.PowerOnly_Box_Cost;
+
+  // ── MISC BUFFER ──────────────────────────────────────────
+  // Applied to all material including controllers and power boxes (matches sheet)
+  const preMiscCost = lightCost + trackCost + jumpCost + tCostTotal + wire14_2Cost + controllerCost + powerOnlyCost;
+  const miscBuffer = bufferMode==='Percent' ? preMiscCost * miscBufferPct : miscBufferFlat;
+
+  // ── MATERIAL COST ────────────────────────────────────────
+  // Full material: lights + track + jumps + T + wire + controllers + power boxes + buffer + shipping
+  const materialCost = preMiscCost + miscBuffer + S.Shipping_Cost;
+
+  // ── LABOR ────────────────────────────────────────────────
+  const crewEff = S.Crew_Eff[crewSize] || 1.0;
+  const diffSpeedMult = S.Diff_Mult[difficulty] || 1.0;
+  const effectiveFtPerHour = S.Feet_Per_Hour_Crew * crewEff * diffSpeedMult;
+
+  // Base labor hours from footage + 10% schedule buffer
+  const laborHoursBase = measuredFeet / Math.max(effectiveFtPerHour, 0.01);
+  const laborHoursBuffered = laborHoursBase * (1 + S.Schedule_Buffer_Pct);
+
+  // Jump time: each logged jump = 8 minutes, included in labor cost
+  const jumpTimeHours = totalJumps * S.Minutes_Per_Jump / 60;
+  const laborHoursWithJumps = laborHoursBuffered + jumpTimeHours;
+
+  // Labor cost = exact hours × rate × crew size
+  const laborCost = Math.max(S.Min_Labor_Hours, laborHoursWithJumps) * S.Labor_Cost_Per_Hour * crewSize;
+
+  // ── TOTAL COST ───────────────────────────────────────────
+  const totalCost = materialCost + laborCost;
+
+  // ── SCHEDULE ─────────────────────────────────────────────
+  const crewDaysExact = laborHoursWithJumps / workHoursDay;
+  const scheduleDays = Math.ceil(crewDaysExact);
+
+  // ── PRICING ──────────────────────────────────────────────
+  // Base margin price — this is what commission is calculated on
+  const basePriceAtMargin = totalCost / (1 - targetMargin);
+
+  // Commission calculated on base margin price only (not on discount-grossed price)
+  // Sheet: $3,899 × 5% = $194.95 where $3,899 = totalCost / (1 - margin)
+  let commAmt;
+  if(commMode === 'Percent') {
+    commAmt = basePriceAtMargin * commPct;
+  } else {
+    commAmt = commFlat;
+  }
+
+  // Floor price = total cost + commission covered, at target margin
+  // Price must cover: totalCost + commAmt, and still deliver targetMargin
+  const floorPrice = (totalCost + commAmt) / (1 - targetMargin);
+
+  // Discount: grossed UP so net after discount still = floorPrice
+  let discountAmt = 0;
+  let grossPriceBeforeDiscount = floorPrice;
+  if(discountMode === 'Percent' && discountPct > 0) {
+    grossPriceBeforeDiscount = floorPrice / (1 - discountPct);
+    discountAmt = grossPriceBeforeDiscount - floorPrice;
+  } else if(discountMode === 'Flat' && discountFlat > 0) {
+    grossPriceBeforeDiscount = floorPrice + discountFlat;
+    discountAmt = discountFlat;
+  }
+
+  const priceAfterDiscount = grossPriceBeforeDiscount - discountAmt;
+  const grossProfit = priceAfterDiscount - totalCost - commAmt;
+  const actualMargin = priceAfterDiscount > 0 ? grossProfit / priceAfterDiscount : 0;
+  const marginShortfall = false;
+  const recommendedPrice = grossPriceBeforeDiscount;
+  const minPriceForMargin = floorPrice;
+
+  // Sales tax
+  const salesTaxAmt = priceAfterDiscount * S.Sales_Tax_Rate;
+  const finalPrice = priceAfterDiscount + salesTaxAmt;
+  // ── HCP UNIT PRICE ───────────────────────────────────────
+  // From sheet formulas (CALC_V3):
+  // Housecall_Material_cost = lights + tCost + jumps + miscBuffer + track + wire14_2
+  // Housecall_Total_cost = hcpMaterial + labor + commission
+  // Housecall_per_foot = hcpTotal / measuredFeet
+  const hcpMaterialCost = lightCost + tCostTotal + jumpCost + miscBuffer + trackCost + wire14_2Cost;
+  const hcpTotalCost = hcpMaterialCost + laborCost + commAmt;
+  const hcpUnitPrice = measuredFeet > 0 ? hcpTotalCost / measuredFeet : 0;
+  const hcpSellPriceTotal = priceAfterDiscount;
+  const minHcpUnitForMargin = hcpUnitPrice;
+
+  // ── HCP BACK-CALCULATION ─────────────────────────────────
+  // Target: final price after discount + tax = finalPrice
+  // Work backwards to find what to enter in each HCP line item
+
+  // Minimum sell prices (floors)
+  const HCP_MIN_CONTROLLER = 300;
+  const HCP_MIN_POWER      = 200;
+  const HCP_MIN_SHIPPING   = 250;
+
+  // Step 1: needed pre-tax, pre-discount subtotal
+  // finalPrice = subtotal * (1 - discountPct) * 1.0825
+  // subtotal = finalPrice / ((1 - discountPct) * 1.0825)
+  const discountFactor = discountMode === 'Percent' ? (1 - discountPct) : 1;
+  const neededSubtotal = finalPrice / (discountFactor * (1 + S.Sales_Tax_Rate));
+
+  // Step 2: fixed items start at their minimums
+  const fixedMin = (HCP_MIN_CONTROLLER * brainControllers) + (HCP_MIN_POWER * powerOnlyBoxes) + HCP_MIN_SHIPPING;
+
+  // Step 3: per-foot revenue needed from subtotal
+  const perFootNeeded = measuredFeet > 0 ? (neededSubtotal - fixedMin) / measuredFeet : 0;
+
+  // Step 4: round per-foot UP to nearest $0.50
+  const hcpSellPerFoot = Math.ceil(perFootNeeded * 2) / 2;
+
+  // Step 5: actual subtotal with rounded per-foot + fixed minimums
+  const perFootSubtotal = hcpSellPerFoot * measuredFeet;
+  const actualSubtotal = perFootSubtotal + fixedMin;
+
+  // Step 6: surplus from rounding — distribute to fixed items proportionally
+  // but never exceed reasonable maximums or go below minimums
+  const surplus = actualSubtotal - neededSubtotal;
+
+  // If surplus > 0 we over-collected — reduce fixed items to compensate
+  // If surplus < 0 we under-collected — increase fixed items
+  // Distribute proportionally across controller, power, shipping
+  const fixedWeights = {
+    ctrl: brainControllers > 0 ? 1 : 0,
+    pwr:  powerOnlyBoxes  > 0 ? 1 : 0,
+    ship: 1,
+  };
+  const totalWeight = fixedWeights.ctrl + fixedWeights.pwr + fixedWeights.ship;
+
+  let hcpControllerSell = HCP_MIN_CONTROLLER * brainControllers;
+  let hcpPowerSell      = HCP_MIN_POWER * powerOnlyBoxes;
+  let hcpShippingSell   = HCP_MIN_SHIPPING;
+
+  if(surplus !== 0 && totalWeight > 0) {
+    // Reduce each by its share of the surplus (or increase if negative surplus)
+    const ctrlAdj  = totalWeight > 0 ? -(surplus * (fixedWeights.ctrl  / totalWeight)) : 0;
+    const pwrAdj   = totalWeight > 0 ? -(surplus * (fixedWeights.pwr   / totalWeight)) : 0;
+    const shipAdj  = totalWeight > 0 ? -(surplus * (fixedWeights.ship  / totalWeight)) : 0;
+
+    hcpControllerSell = Math.max(HCP_MIN_CONTROLLER * brainControllers, hcpControllerSell + ctrlAdj);
+    hcpPowerSell      = powerOnlyBoxes > 0 ? Math.max(HCP_MIN_POWER * powerOnlyBoxes, hcpPowerSell + pwrAdj) : 0;
+    hcpShippingSell   = Math.max(HCP_MIN_SHIPPING, hcpShippingSell + shipAdj);
+  }
+
+  // Final HCP subtotal check
+  const hcpSubtotal = perFootSubtotal + hcpControllerSell + hcpPowerSell + hcpShippingSell;
+  const hcpDiscountAmt = discountMode === 'Percent'
+    ? hcpSubtotal * discountPct
+    : discountMode === 'Flat' ? discountFlat : 0;
+  const hcpAfterDiscount = hcpSubtotal - hcpDiscountAmt;
+  const hcpFinalPrice = hcpAfterDiscount * (1 + S.Sales_Tax_Rate);
+
+  // ── AREA BREAKDOWN ───────────────────────────────────────
+  const areaBreakdown = {};
+  segs.forEach(seg => { areaBreakdown[seg.area] = (areaBreakdown[seg.area]||0) + seg.feet; });
+
+  R = {
+    customerName: document.getElementById('customerName').value||'—',
+    customerAddress: document.getElementById('customerAddress').value||'—',
+    customerCityZip: document.getElementById('customerCityZip').value||'—',
+    salesMan: document.getElementById('salesMan').value||'—',
+    hcpQuoteNum: document.getElementById('hcpQuoteNum').value||'—',
+    difficulty, crewSize, workHoursDay,
+    trackStyle: document.getElementById('trackStyle').value,
+    trackColor: document.getElementById('trackColor').value,
+    measuredFeet, billableFeet, totalLEDs, bags50LED,
+    trackPieces, trackCost,
+    brainControllers, powerOnlyBoxes, blocksNeeded,
+    tConnectors, jump2, jump5, jump10, totalJumps,
+    wire14_2TotalFt, wire14_2InjectionFt, wire14_2Cost, homerunFt,
+    lightCost, jumpCost, tCostTotal, controllerCost, powerOnlyCost,
+    miscBuffer, materialCost, laborCost, totalCost,
+    laborHoursBuffered, laborHoursWithJumps, crewDaysExact, scheduleDays,
+    effectiveFtPerHour,
+    recommendedPrice, discountAmt, discountMode, discountPct, priceAfterDiscount,
+    commAmt, salesTaxAmt, finalPrice,
+    grossProfit, actualMargin, targetMargin,
+    marginShortfall,
+    hcpUnitPrice, hcpSellPriceTotal,
+    minHcpUnitForMargin, minPriceForMargin,
+    hcpMaterialCost, hcpTotalCost,
+    hcpSellPerFoot, hcpControllerSell, hcpPowerSell, hcpShippingSell,
+    hcpSubtotal, hcpDiscountAmt, hcpAfterDiscount, hcpFinalPrice,
+    areaBreakdown, segs,
+    marginCheck: !marginShortfall ? 'OK' : 'BELOW TARGET',
+  };
+
+  document.getElementById('quoteNumDisplay').textContent = R.hcpQuoteNum !== '—' ? '#'+R.hcpQuoteNum : '';
+}
+
+// ======== RENDER QUOTE ========
+function renderQuote() {
+  const q = R;
+  if(!q.finalPrice) return;
+  const fmt = n => '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fmtN = n => Math.round(n).toString();
+  const pct = n => (n*100).toFixed(1)+'%';
+
+  // Area rows
+  let areaRows = '';
+  AREAS.forEach(a => {
+    const ft = q.areaBreakdown[a]||0;
+    if(ft>0) areaRows += `<div class="parts-row"><span class="parts-name">${a}</span><span class="parts-val">${ft.toFixed(1)} ft</span></div>`;
+  });
+
+  document.getElementById('quoteSummary').innerHTML = `
+    <div class="quote-hero">
+      <div class="quote-customer">Quote for</div>
+      <div class="quote-name">${q.customerName}</div>
+      <div class="quote-price-label">Total Installed Price</div>
+      <div class="quote-price">${fmt(q.finalPrice)}</div>
+      <div class="quote-price-sub">Includes tax · Quote #${q.hcpQuoteNum}</div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-label">Measured Feet</div>
+        <div class="info-card-value accent">${q.measuredFeet.toFixed(1)} ft</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Billable Feet</div>
+        <div class="info-card-value">${q.billableFeet.toFixed(1)} ft</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Difficulty</div>
+        <div class="info-card-value ${q.difficulty==='Hard'?'':'green'}">${q.difficulty}</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Crew Days (Exact)</div>
+        <div class="info-card-value">${q.crewDaysExact.toFixed(2)}</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Schedule Days</div>
+        <div class="info-card-value" style="font-size:14px;color:var(--muted)">${q.scheduleDays} day${q.scheduleDays!==1?'s':''} blocked</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Margin</div>
+        <div class="info-card-value ${q.marginCheck==='OK'?'green':'accent'}">${pct(q.actualMargin)}</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Track Style</div>
+        <div class="info-card-value" style="font-size:14px">${q.trackStyle}</div>
+      </div>
+    </div>
+
+    ${areaRows ? `
+    <div class="area-breakdown">
+      <div class="parts-header">FEET BY AREA</div>
+      ${areaRows}
+    </div>` : ''}
+
+    <div class="parts-section">
+      <div class="parts-header">PARTS LIST</div>
+      <div class="parts-row"><span class="parts-name">Brain Controllers</span><span class="parts-val">${q.brainControllers}</span></div>
+      <div class="parts-row"><span class="parts-name">Power Injection Boxes</span><span class="parts-val">${q.powerOnlyBoxes}</span></div>
+      <div class="parts-row"><span class="parts-name">Bags of Lights (50 LEDs)</span><span class="parts-val">${q.bags50LED}</span></div>
+      <div class="parts-row"><span class="parts-name">Track Pieces (6.5ft, 10 LEDs)</span><span class="parts-val">${q.trackPieces}</span></div>
+      <div class="parts-row"><span class="parts-name">T Connectors (Total)</span><span class="parts-val">${q.tConnectors}</span></div>
+      <div class="parts-row"><span class="parts-name">Jump Wires 10ft</span><span class="parts-val">${q.jump10}</span></div>
+      <div class="parts-row"><span class="parts-name">Jump Wires 5ft</span><span class="parts-val">${q.jump5}</span></div>
+      <div class="parts-row"><span class="parts-name">Jump Wires 2ft</span><span class="parts-val">${q.jump2}</span></div>
+      <div class="parts-row"><span class="parts-name">14/2 Wire (homerun + power runs)</span><span class="parts-val">${Math.round(q.wire14_2TotalFt)} ft</span></div>
+      <div class="parts-row"><span class="parts-name">Track Color</span><span class="parts-val" style="font-size:12px">${q.trackColor}</span></div>
+    </div>
+
+    <div class="cost-section">
+      <div class="parts-header">COST BREAKDOWN (Internal)</div>
+      <div class="cost-row"><span class="cost-label">Lights &amp; LEDs</span><span class="cost-value">${fmt(q.lightCost)}</span></div>
+      <div class="cost-row"><span class="cost-label">Track Cost</span><span class="cost-value">${fmt(q.trackCost)}</span></div>
+      <div class="cost-row"><span class="cost-label">Jumps &amp; T Connectors</span><span class="cost-value">${fmt(q.jumpCost + q.tCostTotal)}</span></div>
+      <div class="cost-row"><span class="cost-label">Wire 14/2</span><span class="cost-value">${fmt(q.wire14_2Cost)}</span></div>
+      <div class="cost-row"><span class="cost-label">Misc Buffer</span><span class="cost-value">${fmt(q.miscBuffer)}</span></div>
+      <div class="cost-row"><span class="cost-label">Shipping</span><span class="cost-value">${fmt(S.Shipping_Cost)}</span></div>
+      <div class="cost-row"><span class="cost-label">Material Cost + Shipping</span><span class="cost-value">${fmt(q.materialCost)}</span></div>
+      <div class="cost-row"><span class="cost-label">Controllers (${q.brainControllers} brain${q.powerOnlyBoxes>0?` + ${q.powerOnlyBoxes} power`:''})</span><span class="cost-value">${fmt(q.controllerCost + q.powerOnlyCost)}</span></div>
+      <div class="cost-row"><span class="cost-label">Labor Cost (${q.laborHoursWithJumps.toFixed(2)} hrs × $${S.Labor_Cost_Per_Hour} × ${q.crewSize} crew)</span><span class="cost-value">${fmt(q.laborCost)}</span></div>
+      <div class="cost-row total"><span class="cost-label">Total Cost (mat + labor)</span><span class="cost-value green">${fmt(q.totalCost)}</span></div>
+    </div>
+
+    <div class="cost-section">
+      <div class="parts-header">PRICING SUMMARY</div>
+      <div class="cost-row"><span class="cost-label">Base Price (${pct(q.targetMargin)} margin)</span><span class="cost-value">${fmt(q.recommendedPrice)}</span></div>
+      ${q.discountAmt>0?`<div class="cost-row"><span class="cost-label">Discount</span><span class="cost-value" style="color:var(--red)">-${fmt(q.discountAmt)}</span></div>`:''}
+      <div class="cost-row"><span class="cost-label">Price After Discount</span><span class="cost-value">${fmt(q.priceAfterDiscount)}</span></div>
+      <div class="cost-row"><span class="cost-label">Sales Tax (8.25%)</span><span class="cost-value">${fmt(q.salesTaxAmt)}</span></div>
+      <div class="cost-row"><span class="cost-label">Commission Pay</span><span class="cost-value">${fmt(q.commAmt)}</span></div>
+      <div class="cost-row"><span class="cost-label">Gross Profit</span><span class="cost-value green">${fmt(q.grossProfit)}</span></div>
+      <div class="cost-row total"><span class="cost-label">MARGIN PRICE + TAX</span><span class="cost-value green">${fmt(q.finalPrice)}</span></div>
+    </div>
+
+    <div class="hcp-section">
+      <div class="hcp-title">HOUSECALL PRO — ENTER THESE NUMBERS</div>
+
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);padding:0 0 8px;">📋 Copy these into HCP exactly</div>
+
+      <!-- PER FOOT LINE ITEM -->
+      <div style="background:rgba(61,207,207,0.08);border:1.5px solid rgba(61,207,207,0.3);border-radius:10px;padding:12px 14px;margin-bottom:8px;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:4px;">Project Area — Unit Sell Price</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;color:var(--label);">× ${q.measuredFeet.toFixed(0)} ft</span>
+          <span style="font-family:var(--font-head);font-size:32px;color:var(--accent);letter-spacing:1px;">${fmt(q.hcpSellPerFoot)}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;text-align:right;">= ${fmt(q.hcpSellPerFoot * q.measuredFeet)}</div>
+      </div>
+
+      <!-- FIXED LINE ITEMS -->
+      <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:8px;">
+        <div style="padding:8px 14px;background:rgba(61,207,207,0.04);border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);">Fixed Line Items</div>
+        <div style="display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);">
+          <span style="font-size:13px;color:var(--label);">Brain Controller × ${q.brainControllers}</span>
+          <span style="font-size:16px;font-weight:700;color:var(--text);">${fmt(q.hcpControllerSell)}</span>
+        </div>
+        ${q.powerOnlyBoxes > 0 ? `
+        <div style="display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);">
+          <span style="font-size:13px;color:var(--label);">Power Supply × ${q.powerOnlyBoxes}</span>
+          <span style="font-size:16px;font-weight:700;color:var(--text);">${fmt(q.hcpPowerSell)}</span>
+        </div>` : ''}
+        <div style="display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);">
+          <span style="font-size:13px;color:var(--label);">Shipping &amp; Misc Parts</span>
+          <span style="font-size:16px;font-weight:700;color:var(--text);">${fmt(q.hcpShippingSell)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(46,204,113,0.04);">
+          <span style="font-size:13px;color:var(--muted);">Unit Cost (per ft) <span style="font-size:10px;letter-spacing:0.5px;text-transform:uppercase;">internal</span></span>
+          <span style="font-size:15px;font-weight:600;color:var(--green);">${fmt(q.hcpUnitPrice)}</span>
+        </div>
+      </div>
+
+      <!-- DISCOUNT -->
+      ${q.discountAmt > 0 ? `
+      <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--label);">Discount</span>
+        <span style="font-size:16px;font-weight:700;color:var(--red);">${q.discountMode==='Percent' ? (q.discountPct*100).toFixed(0)+'%' : fmt(q.discountAmt)}</span>
+      </div>` : ''}
+
+      <!-- TOTALS -->
+      <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--border);">
+          <span style="font-size:12px;color:var(--muted);">Subtotal</span>
+          <span style="font-size:13px;color:var(--text);">${fmt(q.hcpSubtotal)}</span>
+        </div>
+        ${q.hcpDiscountAmt > 0 ? `
+        <div style="display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--border);">
+          <span style="font-size:12px;color:var(--muted);">After Discount</span>
+          <span style="font-size:13px;color:var(--text);">${fmt(q.hcpAfterDiscount)}</span>
+        </div>` : ''}
+        <div style="display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--border);">
+          <span style="font-size:12px;color:var(--muted);">Tax (8.25%)</span>
+          <span style="font-size:13px;color:var(--text);">${fmt(q.hcpAfterDiscount * S.Sales_Tax_Rate)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:12px 14px;background:rgba(61,207,207,0.06);">
+          <span style="font-size:14px;font-weight:700;color:var(--text);">HCP Total</span>
+          <span style="font-size:20px;font-weight:700;color:var(--accent);">${fmt(q.hcpFinalPrice)}</span>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);margin:8px 0;"></div>
+      <div class="hcp-row"><span class="hcp-label">Salesman</span><span class="hcp-value">${q.salesMan}</span></div>
+      <div class="hcp-row"><span class="hcp-label">Quote #</span><span class="hcp-value">${q.hcpQuoteNum}</span></div>
+      <div class="hcp-row"><span class="hcp-label">Address</span><span class="hcp-value" style="text-align:right;max-width:55%">${q.customerAddress}, ${q.customerCityZip}</span></div>
+    </div>
+  `;
+}
+
+// ======== PRINT ========
+function printQuote() {
+  const q = R;
+  if(!q.finalPrice) return;
+  const fmt = n => '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const pct = n => (n*100).toFixed(1)+'%';
+  const AREAS_LIST = ['Front','Back','Left','Right','Patio','Porch','Garage','Gazebo','Other'];
+
+  var areaRows = '';
+  AREAS_LIST.forEach(function(a) {
+    var ft = q.areaBreakdown[a]||0;
+    if(ft>0) areaRows += '<tr><td>'+a+'</td><td style="text-align:right">'+ft.toFixed(1)+' ft</td></tr>';
+  });
+
+  var jumpRows = '';
+  if(q.jump10) jumpRows += '<tr><td>Jump Wires 10ft</td><td style="text-align:right">'+q.jump10+'</td></tr>';
+  if(q.jump5)  jumpRows += '<tr><td>Jump Wires 5ft</td><td style="text-align:right">'+q.jump5+'</td></tr>';
+  if(q.jump2)  jumpRows += '<tr><td>Jump Wires 2ft</td><td style="text-align:right">'+q.jump2+'</td></tr>';
+
+  var discountRow = q.discountAmt > 0
+    ? '<tr><td>Discount</td><td style="text-align:right">-'+fmt(q.discountAmt)+'</td></tr>'
+    +'<tr><td>After Discount</td><td style="text-align:right">'+fmt(q.priceAfterDiscount)+'</td></tr>' : '';
+
+  var powerPartsRow = q.powerOnlyBoxes > 0
+    ? '<tr><td>Power Injection Boxes</td><td style="text-align:right">'+q.powerOnlyBoxes+'</td></tr>' : '';
+  var powerBoxHcp = q.powerOnlyBoxes > 0
+    ? '<tr><td>Power Supply x'+q.powerOnlyBoxes+'</td><td style="text-align:right;font-weight:700;">'+fmt(q.hcpPowerSell)+'</td></tr>' : '';
+  var discountHcp = q.discountAmt > 0
+    ? '<tr><td>Discount</td><td style="text-align:right;font-weight:700;">'+(q.discountMode==='Percent'?(q.discountPct*100).toFixed(0)+'%':fmt(q.discountAmt))+'</td></tr>' : '';
+  var areaSection = areaRows
+    ? '<p style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #111;padding-bottom:3px;margin:10px 0 6px;">Feet by Area</p><table style="width:100%;border-collapse:collapse;">'+areaRows+'</table>' : '';
+
+  var css = '<style>'
+    +'*{box-sizing:border-box;margin:0;padding:0;}'
+    +'body{font-family:Arial,sans-serif;font-size:12px;color:#111;background:white;padding:20px;max-width:740px;margin:0 auto;}'
+    +'.hdr{display:flex;justify-content:space-between;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:12px;}'
+    +'.cust{background:#f5f5f5;padding:10px 14px;border-radius:4px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;}'
+    +'.fl{font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:#777;}'
+    +'.fv{font-size:12px;font-weight:600;}'
+    +'.banner{border:2px solid #111;padding:10px;text-align:center;margin-bottom:12px;}'
+    +'.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;}'
+    +'.st{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;border-bottom:1.5px solid #111;padding-bottom:3px;margin-bottom:6px;}'
+    +'table{width:100%;border-collapse:collapse;}'
+    +'td{padding:3px 0;border-bottom:1px solid #eee;font-size:11px;}'
+    +'.tr td{font-weight:700;border-top:2px solid #111;border-bottom:none;padding-top:5px;}'
+    +'.hb{border:1.5px solid #111;padding:10px 12px;}'
+    +'.hu{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:2px solid #111;margin-bottom:8px;}'
+    +'.ht{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:2px solid #111;margin-top:4px;}'
+    +'.ft{border-top:1px solid #ccc;padding-top:8px;margin-top:12px;font-size:10px;color:#777;text-align:center;}'
+    +'@media print{@page{margin:12mm;size:letter;}}'
+    +'</style>';
+
+  var body = ''
+    +'<div class="hdr">'
+    +'<div><span style="font-size:24px;font-weight:900;letter-spacing:2px;">NEX</span><span style="font-size:24px;font-weight:900;letter-spacing:2px;color:#555;">WAVE</span>'
+    +'<div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#777;margin-top:2px;">Lighting — Bosso Quote</div></div>'
+    +'<div style="text-align:right;">'
+    +'<div style="font-size:9px;color:#777;text-transform:uppercase;letter-spacing:1px;">Quote Number</div>'
+    +'<div style="font-size:20px;font-weight:700;">#'+q.hcpQuoteNum+'</div>'
+    +'<div style="font-size:10px;color:#777;">'+new Date().toLocaleDateString()+'</div>'
+    +'</div></div>'
+
+    +'<div class="cust">'
+    +'<div><div class="fl">Customer</div><div class="fv">'+q.customerName+'</div></div>'
+    +'<div><div class="fl">Salesman</div><div class="fv">'+q.salesMan+'</div></div>'
+    +'<div><div class="fl">Address</div><div class="fv">'+q.customerAddress+'</div></div>'
+    +'<div><div class="fl">City / Zip</div><div class="fv">'+q.customerCityZip+'</div></div>'
+    +'</div>'
+
+    +'<div class="banner">'
+    +'<div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#555;">Total Installed Price (includes tax)</div>'
+    +'<div style="font-size:32px;font-weight:900;">'+fmt(q.finalPrice)+'</div>'
+    +'<div style="font-size:10px;color:#777;margin-top:2px;">'+q.difficulty+' &nbsp;|&nbsp; '+q.measuredFeet.toFixed(0)+' ft &nbsp;|&nbsp; '+q.scheduleDays+' day'+(q.scheduleDays!==1?'s':'')+' &nbsp;|&nbsp; '+q.trackStyle+' — '+q.trackColor+'</div>'
+    +'</div>'
+
+    +'<div class="two">'
+    +'<div><div class="st">Parts List</div>'
+    +'<table><tr><td>Brain Controllers</td><td style="text-align:right">'+q.brainControllers+'</td></tr>'
+    +powerPartsRow
+    +'<tr><td>Bags of Lights (50 LEDs)</td><td style="text-align:right">'+q.bags50LED+'</td></tr>'
+    +'<tr><td>Track Pieces (6.5ft)</td><td style="text-align:right">'+q.trackPieces+'</td></tr>'
+    +'<tr><td>T Connectors</td><td style="text-align:right">'+q.tConnectors+'</td></tr>'
+    +jumpRows
+    +'<tr><td>14/2 Wire</td><td style="text-align:right">'+Math.round(q.wire14_2TotalFt)+' ft</td></tr>'
+    +'</table>'+areaSection+'</div>'
+
+    +'<div><div class="st">Cost Breakdown</div>'
+    +'<table>'
+    +'<tr><td>Lights &amp; LEDs</td><td style="text-align:right">'+fmt(q.lightCost)+'</td></tr>'
+    +'<tr><td>Track</td><td style="text-align:right">'+fmt(q.trackCost)+'</td></tr>'
+    +'<tr><td>Jumps &amp; T Connectors</td><td style="text-align:right">'+fmt(q.jumpCost+q.tCostTotal)+'</td></tr>'
+    +'<tr><td>Wire 14/2</td><td style="text-align:right">'+fmt(q.wire14_2Cost)+'</td></tr>'
+    +'<tr><td>Controllers</td><td style="text-align:right">'+fmt(q.controllerCost+q.powerOnlyCost)+'</td></tr>'
+    +'<tr><td>Shipping</td><td style="text-align:right">'+fmt(S.Shipping_Cost)+'</td></tr>'
+    +'<tr><td>Labor ('+q.laborHoursWithJumps.toFixed(2)+' hrs)</td><td style="text-align:right">'+fmt(q.laborCost)+'</td></tr>'
+    +'<tr class="tr"><td>Total Cost</td><td style="text-align:right">'+fmt(q.totalCost)+'</td></tr>'
+    +'</table>'
+    +'<div class="st" style="margin-top:10px;">Pricing Summary</div>'
+    +'<table>'
+    +'<tr><td>Base Price ('+pct(q.targetMargin)+')</td><td style="text-align:right">'+fmt(q.recommendedPrice)+'</td></tr>'
+    +discountRow
+    +'<tr><td>Sales Tax (8.25%)</td><td style="text-align:right">'+fmt(q.salesTaxAmt)+'</td></tr>'
+    +'<tr><td>Commission</td><td style="text-align:right">'+fmt(q.commAmt)+'</td></tr>'
+    +'<tr><td>Gross Profit</td><td style="text-align:right">'+fmt(q.grossProfit)+'</td></tr>'
+    +'<tr class="tr"><td>Final Price</td><td style="text-align:right">'+fmt(q.finalPrice)+'</td></tr>'
+    +'</table></div></div>'
+
+    +'<div class="hb">'
+    +'<div class="st" style="margin-bottom:8px;">HouseCall Pro — Enter These Numbers</div>'
+    +'<div class="hu">'
+    +'<div><div style="font-size:11px;color:#555;">Project Area — Unit Sell Price (per ft)</div>'
+    +'<div style="font-size:10px;color:#999;">x '+q.measuredFeet.toFixed(0)+' ft = '+fmt(q.hcpSellPerFoot*q.measuredFeet)+'</div></div>'
+    +'<div style="font-size:26px;font-weight:900;">'+fmt(q.hcpSellPerFoot)+'</div>'
+    +'</div>'
+    +'<table>'
+    +'<tr><td>Brain Controller x'+q.brainControllers+'</td><td style="text-align:right;font-weight:700;">'+fmt(q.hcpControllerSell)+'</td></tr>'
+    +powerBoxHcp
+    +'<tr><td>Shipping &amp; Misc Parts</td><td style="text-align:right;font-weight:700;">'+fmt(q.hcpShippingSell)+'</td></tr>'
+    +'<tr><td style="color:#777;">Unit Cost (per ft) — internal</td><td style="text-align:right;color:#777;">'+fmt(q.hcpUnitPrice)+'</td></tr>'
+    +discountHcp
+    +'</table>'
+    +'<div class="ht">'
+    +'<div style="font-size:13px;font-weight:700;">HCP Final Total</div>'
+    +'<div style="font-size:20px;font-weight:900;">'+fmt(q.hcpFinalPrice)+'</div>'
+    +'</div>'
+    +'<div style="text-align:right;margin-top:6px;"><span style="background:#eee;padding:3px 8px;border-radius:3px;font-size:10px;font-weight:700;">Margin: '+pct(q.actualMargin)+' &nbsp;|&nbsp; Crew Days: '+q.crewDaysExact.toFixed(2)+'</span></div>'
+    +'</div>'
+
+    +'<div class="ft">NexWave Lighting — Bosso Quote Tool &nbsp;|&nbsp; '+new Date().toLocaleDateString()+' &nbsp;|&nbsp; Internal use only</div>';
+
+  var full = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Quote #'+q.hcpQuoteNum+'</title>'+css+'</head><body>'+body+'<script>window.onload=function(){window.print();}<\/script></body></html>';
+  var blob = new Blob([full], {type:'text/html'});
+  var url = URL.createObjectURL(blob);
+  window.open(url, '_blank');
+}
+
+// ======== RESET ========
+function resetAll() {
+  if(!confirm('Start a new quote? All data will be cleared.')) return;
+  document.getElementById('customerName').value='';
+  document.getElementById('customerAddress').value='';
+  document.getElementById('customerCityZip').value='';
+  document.getElementById('salesMan').value='';
+  document.getElementById('hcpQuoteNum').value='';
+  document.getElementById('homerunFt').value='30';
+  document.getElementById('segmentsList').innerHTML='';
+  segmentCount=0;
+  jumpLog=[];
+  jumpIdCounter=0;
+  renderJumpLog();
+  addSegment();
+  R={};
+  document.getElementById('quoteNumDisplay').textContent='';
+  goTo(1);
+}
+</script>
+</body>
+</html>
